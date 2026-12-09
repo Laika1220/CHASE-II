@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "CHASE",
+    "slug": "chase-gps-tag",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "CHASE zeigt deinen Standort während einer Spielrunde auf der gemeinsamen Karte.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "CHASE teilt deinen Standort während einer aktiven Spielrunde auch bei gesperrtem Bildschirm mit deinen Mitspielern.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      }
+    },
+    "android": {
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "CHASE benötigt deinen Standort während einer aktiven Spielrunde.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ]
+  }
+}
