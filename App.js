@@ -5,8 +5,8 @@ import * as Location from "expo-location";
 import * as TaskManager from "expo-task-manager";
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://xlaseaxygkphjiccjjir.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_O-VBJgAgCHJhM38vvE1mPQ_FiohRw0L";
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const LOCATION_TASK = "CHASE_BACKGROUND_LOCATION";
 
