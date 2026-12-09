@@ -21,8 +21,14 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_BACKGROUND_LOCATION",
         "FOREGROUND_SERVICE",
-        "FOREGROUND_SERVICE_LOCATION"
-      ]
+        "FOREGROUND_SERVICE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ],
+      "package": "com.laika1220.chasegpstag"
     },
     "plugins": [
       [
@@ -32,7 +38,22 @@
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true
         }
-      ]
-    ]
+      ],
+      "expo-asset",
+      "[
+  "expo-build-properties",
+  {
+    "android": {
+      "kotlinVersion": "1.9.25"
+    }
+  }
+]"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "f2020030-c974-4f7b-9a08-c92800878331"
+      }
+    },
+    "owner": "laika1220"
   }
 }
