@@ -31,24 +31,24 @@
       "package": "com.laika1220.chasegpstag"
     },
     "plugins": [
-      [
-        "expo-location",
-        {
-          "locationAlwaysAndWhenInUsePermission": "CHASE benötigt deinen Standort während einer aktiven Spielrunde.",
-          "isAndroidBackgroundLocationEnabled": true,
-          "isAndroidForegroundServiceEnabled": true
-        }
-      ],
-      "expo-asset",
-      "[
-  "expo-build-properties",
-  {
-    "android": {
-      "kotlinVersion": "1.9.25"
+  [
+    "expo-location",
+    {
+      "locationAlwaysAndWhenInUsePermission": "CHASE benötigt deinen Standort während einer aktiven Spielrunde.",
+      "isAndroidBackgroundLocationEnabled": true,
+      "isAndroidForegroundServiceEnabled": true
     }
-  }
-]"
-    ],
+  ],
+  "expo-asset",
+  [
+    "expo-build-properties",
+    {
+      "android": {
+        "kotlinVersion": "1.9.25"
+      }
+    }
+  ]
+],
     "extra": {
       "eas": {
         "projectId": "f2020030-c974-4f7b-9a08-c92800878331"
