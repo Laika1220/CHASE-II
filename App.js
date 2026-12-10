@@ -64,8 +64,8 @@ export default function App() {
       }));
       setPlayers(merged);
     }
-    if (data?.length && !mapRegion) {
-      setMapRegion({ latitude: data[0].latitude, longitude: data[0].longitude, latitudeDelta: 0.02, longitudeDelta: 0.02 });
+    if (locations?.length && !mapRegion) {
+      setMapRegion({ latitude: locations[0].latitude, longitude: locations[0].longitude, latitudeDelta: 0.02, longitudeDelta: 0.02 });
     }
   }
 
@@ -100,11 +100,12 @@ export default function App() {
     const bg = await Location.requestBackgroundPermissionsAsync();
     if (bg.status !== "granted") return Alert.alert("Hintergrundzugriff nötig", "Erlaube den Standortzugriff im Hintergrund, damit deine Position bei gesperrtem Bildschirm geteilt werden kann.");
     const current = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
-    await supabase.from("player_locations").upsert({
+    const { error: gpsError } = await supabase.from("player_locations").upsert({
       room_id: room.id, player_id: playerId,
       latitude: current.coords.latitude, longitude: current.coords.longitude,
       accuracy: current.coords.accuracy, updated_at: new Date().toISOString()
     }, { onConflict: "room_id,player_id" });
+    if (gpsError) return Alert.alert("GPS-Fehler", gpsError.message);
     await Location.startLocationUpdatesAsync(LOCATION_TASK, {
       accuracy: Location.Accuracy.High,
       timeInterval: Math.round(minutes * 60000),
