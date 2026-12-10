@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { SafeAreaView, View, Text, TextInput, Pressable, StyleSheet, Alert, ScrollView } from "react-native";
-import MapView, { Marker } from "react-native-maps";
+import { WebView } from "react-native-webview";
 import * as Location from "expo-location";
 import * as TaskManager from "expo-task-manager";
 import { createClient } from "@supabase/supabase-js";
@@ -169,9 +169,7 @@ export default function App() {
       ) : (
         <View style={{flex:1}}>
           <View style={s.roomBar}><View><Text style={s.label}>EINLADUNGSCODE</Text><Text style={s.code}>{room.code}</Text></View><Text style={s.count}>{players.length}/5 Spieler</Text></View>
-          {mapRegion ? <MapView style={s.map} region={mapRegion} showsUserLocation={false}>
-            {players.map((p,i) => <Marker key={p.player_id} coordinate={{latitude:p.latitude,longitude:p.longitude}} title={p.display_name || "Spieler"} description={`Genauigkeit ±${Math.round(p.accuracy || 0)} m`}/>)}
-          </MapView> : <View style={[s.map,s.mapEmpty]}><Text style={s.muted}>Karte erscheint, sobald Standorte geteilt werden.</Text></View>}
+        {mapRegion ? <WebView style={s.map} originWhitelist={["https://*","about:blank"]} source={{html: `<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body style="margin:0"><div id="map" style="height:100vh"></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>const map=L.map("map").setView([${mapRegion.latitude},${mapRegion.longitude}],15);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"&copy; OpenStreetMap contributors"}).addTo(map);${players.filter(p=>Number.isFinite(p.latitude)&&Number.isFinite(p.longitude)).map(p=>`L.marker([${p.latitude},${p.longitude}]).addTo(map);`).join("")}</script></body></html>`}} /> : <View style={[s.map,s.mapEmpty]}><Text style={s.muted}>Warte auf GPS-Standorte...</Text></View>}
           <View style={s.panel}>
             <Text style={s.label}>FANGSTATUS</Text>
             {players.map((p, i) => <View key={p.player_id} style={s.playerRow}>
