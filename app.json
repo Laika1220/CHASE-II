@@ -2,7 +2,7 @@
   "expo": {
     "name": "CHASE",
     "slug": "chase-gps-tag",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "ios": {
@@ -26,34 +26,40 @@
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_BACKGROUND_LOCATION",
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_LOCATION"
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "VIBRATE"
       ],
-      "package": "com.laika1220.chasegpstag"
+      "package": "com.laika1220.chasegpstag",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#06152a"
+      }
     },
     "plugins": [
-  [
-    "expo-location",
-    {
-      "locationAlwaysAndWhenInUsePermission": "CHASE benötigt deinen Standort während einer aktiven Spielrunde.",
-      "isAndroidBackgroundLocationEnabled": true,
-      "isAndroidForegroundServiceEnabled": true
-    }
-  ],
-  "expo-asset",
-  [
-    "expo-build-properties",
-    {
-      "android": {
-        "kotlinVersion": "1.9.25"
-      }
-    }
-  ]
-],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "CHASE benötigt deinen Standort während einer aktiven Spielrunde.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
+        }
+      ]
+    ],
     "extra": {
       "eas": {
         "projectId": "f2020030-c974-4f7b-9a08-c92800878331"
       }
     },
-    "owner": "laika1220"
+    "owner": "laika1220",
+    "icon": "./assets/icon.png"
   }
 }
